@@ -1,0 +1,5 @@
+node_modules/
+vendor/
+tests/fixtures/*.pdf
+tests/out/
+.DS_Store

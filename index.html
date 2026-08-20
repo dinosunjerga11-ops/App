@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network egress is possible from this page: connect-src is limited to
+     same-origin (pdf.js character maps and font data) and form submission is
+     disabled outright. Your PDF never leaves the machine.
+     frame-ancestors is intentionally absent: it is ignored in a meta tag and
+     belongs in a response header at whatever host serves this. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<title>LiteDoc — local PDF to Markdown</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>LiteDoc</h1>
+  <p class="tagline">PDF → Markdown, entirely in this browser. Nothing is uploaded.</p>
+</header>
+
+<main>
+  <section id="drop" class="drop" tabindex="0" aria-label="Choose a PDF">
+    <p class="drop-title">Drop a PDF here</p>
+    <p class="drop-sub">or <button type="button" id="browse" class="link">browse…</button></p>
+    <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+  </section>
+
+  <details class="options">
+    <summary>Options</summary>
+    <div class="grid">
+      <label>Page markers
+        <select id="opt-pageMarker">
+          <option value="comment">HTML comment (default)</option>
+          <option value="heading">## Page N</option>
+          <option value="rule">Horizontal rule</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>Max image width
+        <input type="number" id="opt-maxImageWidth" min="200" max="4000" step="100" value="1400">
+      </label>
+      <label>Image quality
+        <input type="number" id="opt-imageQuality" min="0.3" max="1" step="0.02" value="0.72">
+      </label>
+      <label>Pages per chunk
+        <input type="number" id="opt-chunkSize" min="1" max="50" value="10">
+      </label>
+      <label class="check"><input type="checkbox" id="opt-extractImages" checked> Extract embedded images</label>
+      <label class="check"><input type="checkbox" id="opt-detectTables" checked> Reconstruct tables</label>
+      <label class="check"><input type="checkbox" id="opt-stripRunningText" checked> Strip repeating headers &amp; footers</label>
+      <label class="check"><input type="checkbox" id="opt-rtlWrap"> Wrap right-to-left text in dir="rtl"</label>
+    </div>
+  </details>
+
+  <section id="status" class="status" hidden>
+    <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    <p id="status-text" class="status-text" role="status"></p>
+  </section>
+
+  <section id="error" class="error" hidden></section>
+
+  <section id="result" class="result" hidden>
+    <div id="stats" class="stats"></div>
+    <div class="actions">
+      <button type="button" id="copy">Copy Markdown</button>
+      <button type="button" id="download-md">Download .md</button>
+      <button type="button" id="download-zip">Download .zip</button>
+    </div>
+    <pre id="preview" class="preview"></pre>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Runs on PDF.js and JSZip, both served from this origin. No analytics, no requests, no accounts.</p>
+</footer>
+
+<script src="vendor/jszip/jszip.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

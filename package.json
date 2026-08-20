@@ -1,0 +1,20 @@
+{
+  "name": "litedoc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "100% client-side PDF to Markdown converter. No servers, no uploads, no LLM tokens.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "postinstall": "node scripts/vendor.mjs",
+    "start": "node scripts/dev.mjs",
+    "fixtures": "node tests/make-fixtures.mjs",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.2.108",
+    "playwright": "1.56.1"
+  }
+}
